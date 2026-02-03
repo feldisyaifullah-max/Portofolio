@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background-dark text-white font-display overflow-x-hidden selection:bg-neon-cyan selection:text-black;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .glass-card-hover {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .glass-card-hover:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(71, 37, 244, 0.5);
+    box-shadow: 0 0 30px rgba(71, 37, 244, 0.2);
+    transform: translateY(-5px);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-neon {
+    background: linear-gradient(to right, #00f0ff, #bc13fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bg-gradient-neon {
+    background: linear-gradient(to right, #4725f4, #bc13fe);
+  }
+
+  .blob {
+    position: absolute;
+    filter: blur(90px);
+    opacity: 0.4;
+    z-index: 0;
+    border-radius: 50%;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .neon-button {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-300;
+    @apply bg-gradient-to-r from-primary to-neon-purple;
+  }
+
+  .neon-button:hover {
+    box-shadow: 0 0 20px rgba(71, 37, 244, 0.6);
+    filter: brightness(1.1);
+  }
+
+  .neon-button-outline {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-300;
+    @apply border border-primary/50 text-white backdrop-blur-sm;
+  }
+
+  .neon-button-outline:hover {
+    background-color: rgba(71, 37, 244, 0.2);
+    border-color: #4725f4;
+    box-shadow: 0 0 15px rgba(71, 37, 244, 0.4);
+  }
+
+  .section-title {
+    @apply text-3xl md:text-5xl font-bold;
+    @apply bg-gradient-to-r from-white via-neon-cyan to-neon-purple bg-clip-text text-transparent;
+  }
+
+  .section-subtitle {
+    @apply text-gray-400 text-lg max-w-2xl mx-auto;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #131022;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2839;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4725f4;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #00f0ff;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px #00f0ff;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
